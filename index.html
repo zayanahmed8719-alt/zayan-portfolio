@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zayan Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f172a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      background: #020617;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    header h1 span {
+      color: #38bdf8;
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* 🔥 Hamburger */
+    .menu-btn {
+      font-size: 22px;
+      cursor: pointer;
+      display: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: #38bdf8;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      background: #2563eb;
+      color: #fff;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #38bdf8;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 80px 20px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 1s;
+      scroll-margin-top: 100px;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* ✨ Animated text shine */
+    .shine-text {
+      background: linear-gradient(90deg, #ffffff, #38bdf8, #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 3s linear infinite;
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 30px;
+      min-height: 90vh;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      background: #2563eb;
+      filter: blur(120px);
+      top: 10%;
+      left: 10%;
+      animation: move 6s infinite alternate;
+    }
+
+    @keyframes move {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      100% {
+        transform: translate(100px, 50px);
+      }
+    }
+
+    .hero img {
+      width: 220px;
+      border-radius: 20px;
+      z-index: 1;
+    }
+
+    .about {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 30px;
+    }
+
+    .about img {
+      width: 220px;
+      border-radius: 20px;
+    }
+
+    .about p {
+      line-height: 1.8;
+    }
+
+    .skills,
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+    }
+
+    video {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    #experience .card {
+      line-height: 1.9;
+      padding: 25px;
+      margin-top: 20px;
+    }
+
+    footer {
+      padding: 30px;
+      background: #020617;
+      font-size: 25px;
+      text-align: center;
+    }
+
+    /* 📱 Mobile Nav */
+    @media(max-width:767px) {
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 70%;
+        background: #020617;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: 0.4s;
+      }
+
+      nav.active {
+        right: 0;
+      }
+    }
+    h3{
+      margin-bottom: 17px;
+      text-transform: uppercase;
+    }
+    .icons{
+      color: rgb(0, 0, 238)
+;
+font-size: 40px;
+    }
+    .icons i:hover{
+      
+      cursor: pointer;
+    
+color:#fff;
+    }
+
+    /* Tablet */
+    @media(min-width:768px) {
+      .hero {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+      }
+
+      .about {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+      }
+
+      .skills,
+      .projects {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h2 {
+        text-align: left;
+        margin-bottom: 30px;
+        font-size: 36px;
+      }
+    }
+
+    /* Desktop */
+    @media(min-width:1024px) {
+      section {
+        padding: 100px 60px;
+      }
+
+      .hero img {
+        width: 320px;
+      }
+
+      .about img {
+        width: 300px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Zayan<span>.</span></h1>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    <nav id="nav">
+      <a href="#">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="https://github.com/zayanahmed8719-alt" class="btn">GitHub</a>
+  </header>
+
+  <section class="hero show">
+    <div>
+      <h2>Hi, I'm <span style="color:#38bdf8">Zayan Ahmed</span></h2>
+      <p>Shopify Developer | Frontend Developer | Wordpress Junior Developer</p>
+      <p>I am a Frontend, WordPress, and Shopify Developer with hands-on experience in building responsive and
+        user-friendly websites. I can develop websites from scratch using code as well as customize themes, ensuring
+        clean, modern, and high-performing designs.
+      </p>
+      <br>
+      <a href="https://github.com/zayanahmed8719-alt" class="btn">GitHub</a>
+    </div>
+    <img src="ChatGPT Image May 11, 2026, 01_03_57 AM.png" alt="Zayan">
+  </section>
+
+  <section id="about">
+    <h2 style="text-align:center;font-size:36px;margin-bottom:40px;">About Me</h2>
+    <div class="about">
+      <div>
+        <p class="shine-text">
+          I am a Frontend, WordPress, and Shopify Developer with hands-on experience in building and managing modern
+          eCommerce and business websites. I have strong expertise in Shopify store management, including product
+          uploading, variants handling, bulk editing, and collection organization.
+
+          I specialize in Shopify and WordPress theme customization, as well as converting Figma designs into fully
+          responsive, user-friendly websites using clean and efficient code. With a solid foundation in HTML, CSS,
+          Bootstrap, and Tailwind CSS, I focus on creating modern, high-performing, and visually appealing web
+          experiences while continuously improving my development skills.
+        </p>
+      </div>
+      <img src="growtika-yGQmjh2uOTg-unsplash.webp" alt="about">
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 style="text-align:center;font-size:36px;margin-bottom:30px;">My Skills</h2>
+    <div class="skills">
+      <div class="card">HTML5</div>
+      <div class="card">CSS3</div>
+      <div class="card">JavaScript (ES6+ Fundamentals)</div>
+      <div class="card">Figma to HTML/Shopify/WordPress Conversion (UI to Code)</div>
+      <div class="card">Bootstrap Framework</div>
+      <div class="card">Tailwind CSS</div>
+      <div class="card">Shopify Development & Store Management</div>
+      <div class="card">Shopify Liquid</div>
+      <div class="card">WordPress Development & Customization</div>
+
+      <div class="card">SEO-Optimized Content Writing & AI Blogging</div>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience
+    </h2>
+    <div class="card">
+      <h3>Shopify & WordPress Developer
+
+      </h3>
+      <p>Tech Reviver — November 2024 – Present
+      </p>
+      <p>Registered Shopify Partner Company | Clients across Middle East, US, Australia & Pakistan
+
+      </p>
+      <ul>
+        <li>Develop end-to-end Shopify stores with a focus on performance, conversion optimization, and scalability.
+
+
+
+        </li>
+        <li>Build and customize WordPress websites using modern page builders, responsive themes, and SEO best
+          practices.
+
+        </li>
+        <li>Manage product uploads with variants, bulk editing, and collection organization for e-commerce brands.
+
+        </li>
+        <li>Perform theme customizations and landing page development on Shopify, including Liquid basics.
+
+        </li>
+        <li>Collaborate on brand-building projects that blend creativity, strategy, and technical execution.
+
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>My Projects </h2>
+    <div class="projects">
+      <div class="card">
+        <video controls src="Restraunt Website.mp4"></video>
+        <h4>Restaurant Website Project :</h4>
+        <p>Designed a modern and responsive restaurant website showcasing menus, online reservations, and a seamless
+          user experience. Focused on clean design and intuitive navigation to enhance customer engagement.</p>
+      </div>
+      <div class="card">
+        <video controls src="Shopify store - RUMI TRENDS.mp4"></video>
+        <h4>Rumi Trends Shopify Store :</h4>
+        <p>Developed a Shopify store for Rumi Trends, offering fragrances and cosmetics. Focused on clean layout, easy
+          navigation, and seamless shopping experience to boost customer satisfaction and sales.</p>
+      </div>
+      <div class="card">
+        <video controls src="SUMMER ALL BRANDS – Teja.mp4"></video>
+        <h4>Teja Fabrics Landing Pages :</h4>
+        <p>Created engaging landing pages for Teja Fabrics to highlight collections and promotions. Focused on visually
+          appealing design and clear call-to-actions to drive user interest and conversions.</p>
+      </div>
+      <div class="card">
+        <video controls src="Nexcent (5).mp4"></video>
+        <h4>Nexcent Website (Practice Project Using Figma) :</h4>
+        <p>Built a practice website inspired by a Figma design for Nexcent. Focused on translating design into a
+          responsive layout and experimenting with modern web elements to improve frontend skills.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: zayanahmed8719@gmail.com</p>
+  </section> -->
+
+  <footer>
+    <h3>Connect with me </h3>
+    <div class="icons">
+      <a href="https://github.com/zayanahmed8719-alt" target="_blank"><i class="fa-brands fa-github"></i></a>
+     <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox" target="_blank"><i class="fa-regular fa-envelope"></i></a>
+    </div>
+    
+
+
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+          sec.classList.add('show');
+        }
+      });
+    });
+
+    function toggleMenu() {
+      document.getElementById('nav').classList.toggle('active');
+    }
+  </script>
+
+</body>
+
+</html>
